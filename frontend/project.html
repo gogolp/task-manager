@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Project</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="container">
+  <h2 id="projectName"></h2>
+
+  <h3>Tasks</h3>
+  <input type="text" id="taskSearch" placeholder="Search tasks..." onkeyup="searchTasks()">
+  <div id="tasks"></div>
+
+  <h3>Create Task</h3>
+  <form id="taskForm">
+    <input type="text" id="taskTitle" placeholder="Task title" required>
+    <textarea id="taskDesc" placeholder="Description"></textarea>
+
+    <select id="taskStatus">
+      <option value="todo">Todo</option>
+      <option value="in_progress">In Progress</option>
+      <option value="done">Done</option>
+    </select>
+
+    <select id="taskAssignedTo">
+      <option value="">Assign to user (optional)</option>
+    </select>
+
+    <button type="submit">Create Task</button>
+  </form>
+
+  <button onclick="back()">Back</button>
+</div>
+
+<!-- Modal for task details -->
+<div id="taskModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <span class="close" onclick="closeTaskModal()">&times;</span>
+    <h2 id="modalTaskTitle" style="margin-bottom: 20px;"></h2>
+    <p style="margin-bottom: 15px;"><strong>Status:</strong> <span id="modalTaskStatus"></span></p>
+    <p style="margin-bottom: 15px;"><strong>Description:</strong></p>
+    <p id="modalTaskDescription" style="background: #f8f9fa; padding: 12px; border-radius: 6px; margin-bottom: 15px;"></p>
+    <p style="margin-bottom: 20px;"><strong>Assigned to:</strong> <span id="modalTaskAssigned"></span></p>
+    <div style="display: flex; gap: 10px;">
+      <button onclick="editTask()" style="flex: 1;">Edit Task</button>
+      <button onclick="deleteTaskFromModal()" style="flex: 1; background: #dc3545;">Delete Task</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal for editing task -->
+<div id="editTaskModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <span class="close" onclick="closeEditTaskModal()">&times;</span>
+    <h2>Edit Task</h2>
+    <form id="editTaskForm">
+      <input type="text" id="editTaskTitle" placeholder="Task title" required>
+      <textarea id="editTaskDesc" placeholder="Description"></textarea>
+
+      <select id="editTaskStatus">
+        <option value="todo">Todo</option>
+        <option value="in_progress">In Progress</option>
+        <option value="done">Done</option>
+      </select>
+
+      <select id="editTaskAssignedTo">
+        <option value="">Assign to user (optional)</option>
+      </select>
+
+      <button type="submit">Update Task</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/project.js"></script>
+</body>
+</html>
